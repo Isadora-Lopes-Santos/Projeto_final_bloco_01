@@ -1,7 +1,10 @@
 import leia = require ("readline-sync")
+import { ProdutoFruta } from "./src/model/ProdutoFruta"
 
 export function main() {
 
+    let produto: ProdutoFruta = new ProdutoFruta (1, "banana", 5, "Fruta")
+    produto.visualizar()
     let opcao: number
 
     while (true) {
