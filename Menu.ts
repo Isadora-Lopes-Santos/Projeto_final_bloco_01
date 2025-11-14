@@ -1,11 +1,12 @@
-import leia = require ("readline-sync")
+import leia = require("readline-sync");
 import { ProdutoFruta } from "./src/model/ProdutoFruta"
+import { ProdutoController } from "./src/controller/ProdutoController"
 
 export function main() {
 
-    let produto: ProdutoFruta = new ProdutoFruta (1, "banana", 5, "Fruta")
-    produto.visualizar()
-    let opcao: number
+    const produtos: ProdutoController = new ProdutoController()
+
+    let opcao
 
     while (true) {
 
@@ -15,9 +16,9 @@ export function main() {
         console.log("                                                              ")
         console.log("**************************************************************")
         console.log("                                                              ")
-        console.log("            1 - Ver produtos                                  ")
-        console.log("            2 - Adicionar produto a cestinha                  ")
-        console.log("            3 - Ver cestinha                                  ")
+        console.log("            1 - Adicionar produto a cestinha                  ")
+        console.log("            2 - Verificar cestinha                            ")
+        console.log("            3 - Listar produtos                               ")
         console.log("            4 - Excluir produto da cesta                      ")
         console.log("            5 - Sair                                          ")
         console.log("                                                              ")
@@ -35,24 +36,49 @@ export function main() {
 
         switch (opcao) {
             case 1:
-                console.log("\n\nVer produtos\n\n")
 
+                const nome = leia.question("Nome do produto: ")
+                const preco = Number(leia.question("Preço: "))
+                const categoria = leia.question("Tipo (fruta, legume, verdura...): ")
+
+                // cria um produto (ajuste para seu modelo real)
+                const novoProduto = new ProdutoFruta("Banana", 5, "Fruta")
+
+                produtos.adicionar(novoProduto)
+
+                leia.question("\n>>> Pressione ENTER para continuar <<<<")
                 break
+
             case 2:
-                console.log("\n\nAdicionar produto a cestinha\n\n")
+                console.log("\n\nVerificar cestinha\n\n")
 
+                produtos.verificar()
+
+                leia.question("\n>>> Pressione ENTER para continuar <<<<")
                 break
+
             case 3:
-                console.log("\n\nVer cestinha\n\n")
+                console.log("\n\nListar produtos\n\n")
+                
+                produtos.listarTodos()
 
+                leia.question("\n>>> Pressione ENTER para continuar <<<<")
                 break
+
             case 4:
                 console.log("\n\nExcluir produto da cesta\n\n")
 
+                const nomeExcluir = leia.question("Digite o nome do produto: ")
+
+                produtos.excluir(nomeExcluir)
+
+                leia.question("\n>>> Pressione ENTER para continuar <<<<")
                 break
+
             default:
                 console.log("\nOpção Inválida!\n")
-
+                
+                leia.question("\n>>> Pressione ENTER para continuar <<<<")
                 break
         }
     }

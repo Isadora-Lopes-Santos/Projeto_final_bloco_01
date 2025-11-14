@@ -4,12 +4,12 @@ export class ProdutoFruta extends Produto {
 
     private _categoria: string
 
-    constructor(id: number, nome: string, preco: number, categoria: string) {
-        super(id, nome, preco)
+    constructor(nome: string, preco: number, categoria: string) {
+        super(nome, preco)
         this._categoria = categoria
     }
 
-    // Método 
+    // Métodos de acesso
     public get categoria() {
         return this._categoria
     }
