@@ -42,11 +42,11 @@ export function main() {
             case 1:
                 console.log(colors.fg.whitestrong,"\n\nAdicionar produto a cestinha\n\n", colors.reset)
                 const nome = leia.question("Nome do produto: ")
-                const preco = Number(leia.question("Preco: "))
+                const preco = Number(leia.questionInt("Preco: "))
                 const categoria = leia.question("\nCategoria (fruta, legume, verdura...): ")
 
                 // cria um produto (ajuste para seu modelo real)
-                const novoProduto = new ProdutoFruta("Banana", 5, "Fruta")
+                const novoProduto = new ProdutoFruta(nome, preco, categoria)
 
                 produtos.adicionar(novoProduto)
 
