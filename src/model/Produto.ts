@@ -1,3 +1,5 @@
+import { colors } from "../util/Colors"
+
 export abstract class Produto {
 
     private _nome: string
@@ -23,7 +25,7 @@ export abstract class Produto {
 
     public visualizar(): void {
 
-        console.log("Nome: " + this._nome)
-        console.log("Preço: " + this._preco)
+        console.log(colors.fg.green,"\nNome: ", colors.reset + this._nome)
+        console.log(colors.fg.whitestrong,"Preço (R$): ", colors.reset + this._preco)
     }
 }

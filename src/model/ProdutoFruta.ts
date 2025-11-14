@@ -1,3 +1,4 @@
+import { colors } from "../util/Colors";
 import { Produto } from "./Produto";
 
 export class ProdutoFruta extends Produto {
@@ -20,7 +21,7 @@ export class ProdutoFruta extends Produto {
 
     public visualizar(): void {
         super.visualizar()
-        console.log("Categoria: " + this._categoria)
+        console.log(colors.fg.green,"\nCategoria: ", colors.reset + this._categoria)
     }
 
 }

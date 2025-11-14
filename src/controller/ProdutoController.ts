@@ -1,28 +1,29 @@
 import { Produto } from "../model/Produto";
 import { ProdutoFruta } from "../model/ProdutoFruta";
 import { IProdutoRepository } from "../repository/IProdutoRepository";
+import { colors } from "../util/Colors";
 
 
 export class ProdutoController implements IProdutoRepository {
 
     private ListaProdutos: Array<Produto> = new Array<Produto>()
 
+    adicionar(produto: Produto): void {
+        this.ListaProdutos.push(produto)
+        console.log(colors.fg.green, "\nProduto adicionado com sucesso!✅", colors.reset)
+    }    
+    
     listarTodos(): void {
         for (let produto of this.ListaProdutos) {
             produto.visualizar()
         }
     }
 
-    adicionar(produto: Produto): void {
-        this.ListaProdutos.push(produto)
-        console.log("\nProduto adicionado com sucesso!")
-    }
-
     verificar(): void {
-        console.log("\nFrutas cadastradas:")
+        console.log(colors.fg.green, "\nFrutas cadastradas: ", colors.reset)
         
         if (this.ListaProdutos.length === 0) {
-            console.log("Nenhuma fruta cadastrada\n")
+            console.log(colors.fg.redstrong, "\nNenhuma fruta cadastrada!🤷\n", colors.reset)
             return
         }
         this.ListaProdutos.forEach(p => console.log("- " + p.nome))
@@ -37,9 +38,9 @@ export class ProdutoController implements IProdutoRepository {
         )
 
         if (this.ListaProdutos.length < tamanhoAntes) {
-            console.log(`\n${nome} foi removido!\n`)
+            console.log(colors.fg.redstrong,`\n${nome}: produto removido!❌\n`)
         } else {
-            console.log(`\n${nome} não foi encontrado.\n`)
+            console.log(colors.fg.whitestrong,`\n${nome}: não foi encontrado...🤔\n`, colors.reset)
         }
     }
 }
