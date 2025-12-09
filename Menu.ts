@@ -2,12 +2,31 @@ import leia = require("readline-sync");
 import { ProdutoFruta } from "./src/model/ProdutoFruta"
 import { ProdutoController } from "./src/controller/ProdutoController"
 import { colors } from "./src/util/Colors";
+import { ProdutoLegume } from "./src/model/ProdutoLegume";
+import { ProdutoVegetal } from "./src/model/ProdutoVegetal";
 
 export function main() {
 
     const produtos: ProdutoController = new ProdutoController()
+    
+    let opcao, preco: number
+    let nome: string
+    const categoriasDisponiveis = ["Fruta", "Legume", "Verdura"];
 
-    let opcao
+    let prodFrt: ProdutoFruta = new ProdutoFruta("Maça", 3 , "Fruta");
+    produtos.adicionar(prodFrt);
+
+    let prodFrt2: ProdutoFruta = new ProdutoFruta( "Abacaxi", 8, "Fruta");
+    produtos.adicionar(prodFrt2);
+
+    let prodLeg: ProdutoLegume = new ProdutoLegume("abobrinha", 10, "Legume");
+    produtos.adicionar(prodLeg);
+
+    let prodVrd: ProdutoVegetal = new ProdutoVegetal("Espinafre", 5, "Verdura");
+    produtos.adicionar(prodVrd);
+
+    produtos.listarTodos();
+
 
     while (true) {
 
@@ -40,14 +59,31 @@ export function main() {
 
         switch (opcao) {
             case 1:
-                console.log(colors.fg.whitestrong,"\n\nAdicionar produto a cestinha\n\n", colors.reset)
+                console.log(colors.fg.whitestrong, "\n\nAdicionar produto à cestinha!\n\n", colors.reset)
+                console.log("\nCategoria (fruta, legume, vegetal): ")
+
+                const categoriasValidas = ["fruta", "legume", "vegetal"]
+                let categoria: string = leia.question().toLowerCase()
+
+                if (!categoriasValidas.includes(categoria)) {
+                    console.log("Categoria inválida! Escolha entre: fruta, legume ou vegetal.")
+                    keyPress()
+                    break
+                }
                 const nome = leia.question("Nome do produto: ")
-                const preco = Number(leia.questionInt("Preco: "))
-                const categoria = leia.question("\nCategoria (fruta, legume, verdura...): ")
+                const preco = leia.questionFloat("Preco: ")
 
-                // cria um produto (ajuste para seu modelo real)
-                const novoProduto = new ProdutoFruta(nome, preco, categoria)
+                let novoProduto: any
 
+                if (categoria === "fruta") {
+                    novoProduto = new ProdutoFruta(nome, preco, "Fruta")
+                }
+                else if (categoria === "legume") {
+                    novoProduto = new ProdutoLegume(nome, preco, "Legume")
+                }
+                else if (categoria === "vegetal") {
+                    novoProduto = new ProdutoVegetal(nome, preco, "Vegetal")
+                }
                 produtos.adicionar(novoProduto)
 
                 keyPress()

@@ -3,7 +3,7 @@ import { Produto } from "./Produto";
 
 export class ProdutoFruta extends Produto {
 
-    private _categoria: string
+    private _categoria: string = "fruta"
 
     constructor(nome: string, preco: number, categoria: string) {
         super(nome, preco)
@@ -21,7 +21,7 @@ export class ProdutoFruta extends Produto {
 
     public visualizar(): void {
         super.visualizar()
-        console.log(colors.fg.green,"\nCategoria: ", colors.reset + this._categoria)
+        console.log(colors.fg.green,"Categoria: ", colors.reset + this._categoria)
     }
 
 }
